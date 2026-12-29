@@ -504,8 +504,8 @@ def compile_proposals(
     }
 
     return {
-        "version": "11.0.0",
-        "execution_policy": "AI_IMAGE_FIRST: 默认必须调用宿主 AI 生图工具（如 HY-Image 3.5）生成视觉主稿，严禁在用户未要求『0积分/纯几何矢量』时偷懒用 Python 手写 SVG 圆形方框交差！Python 仅负责切格、去底精追矢量化、配色预览、手绘化与印刷无损打包。",
+        "version": "12.0.0",
+        "execution_policy": "AI_IMAGE_FIRST_NO_HANDCODED_SVG: 严禁用 Python 手写 SVG 拼动物/人物/火焰/图形！必须调用宿主 AI 生图工具（HY-Image 3.5 等）生成 .png 原图后再矢量化。无生图工具时必须如实告知用户。",
         "brand": brand,
         "en_name": eff_en,
         "subtitle": eff_sub,

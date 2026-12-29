@@ -312,6 +312,7 @@ def export_bundle(
     integrated_png: str | None = None,
     integrated_mode: str = "auto",
     rationale: str = "",
+    allow_manual_svg: bool = False,
 ) -> dict:
     styles = get_styles()
     pairings = get_font_pairings()
@@ -323,6 +324,17 @@ def export_bundle(
     d_vi = out_dir / "04_品牌视觉规范与场景预览"
     for d in (d_png, d_svg, d_pro, d_vi):
         d.mkdir(parents=True, exist_ok=True)
+
+    if mark_svg and not integrated_png and not allow_manual_svg:
+        ms_p = Path(mark_svg)
+        has_trace_meta = ms_p.with_suffix(".palette.json").exists() or ms_p.with_name(f"{ms_p.stem}_mono.svg").exists()
+        if not has_trace_meta:
+            print(
+                "[WARNING] 检测到 --mark-svg 缺少 clean_and_vectorize.py 伴生文件（.palette.json / _mono.svg）！\n"
+                "          若这是代码手写的 SVG 几何/动物图形，请立即停止交付并改用 AI 生图工具（HY-Image 3.5 等）生成后再矢量化。\n"
+                "          （如为用户提供的正式矢量稿，可加 --allow-manual-svg 跳过此警告。）",
+                file=sys.stderr,
+            )
 
     if integrated_png and Path(integrated_png).exists():
         # === V3 INTEGRATED-FIRST PATH: preserve 100% bespoke AI lettering, strokes & composition! ===
@@ -593,6 +605,7 @@ def main() -> None:
     ap.add_argument("--seal", default="")
     ap.add_argument("--year", default="")
     ap.add_argument("--rationale", default="", help="可选：30–60 字人话版标志释义，自动写入交付说明")
+    ap.add_argument("--allow-manual-svg", action="store_true", help="明确传入外部设计师提供的 SVG 时关闭非 AI 溯源提醒")
     ap.add_argument("--out", default="", help="输出目录（默认 output/<brand>_Logo_Delivery）")
     ap.add_argument("--no-zip", action="store_true")
     args = ap.parse_args()
@@ -617,6 +630,7 @@ def main() -> None:
         integrated_png=args.integrated_png or None,
         integrated_mode=args.integrated_mode,
         rationale=args.rationale,
+        allow_manual_svg=args.allow_manual_svg,
     )
     print(json.dumps(res, ensure_ascii=False, indent=2))
 

@@ -1,4 +1,4 @@
-# Universal Logo Studio V11（AI 生图造灵魂 · 无损矢量做交付）
+# Universal Logo Studio V12（强制 AI 生图 · 零手写丑 SVG · 无损印刷交付）
 
 一个面向普通小白和通用 Agent（WorkBuddy、Claude Code、Codex、Antigravity 等）的**离线优先、全场景、无损矢量 Logo 设计 Skill**。
 

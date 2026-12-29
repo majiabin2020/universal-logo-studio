@@ -1,6 +1,6 @@
 {
-  "version": "11.0.0",
-  "execution_policy": "AI_IMAGE_FIRST: 默认必须调用宿主 AI 生图模型（如 HY-Image 3.5 / ImageGen）生成有灵气、不生硬的视觉主稿（2×3 融合 / 2×2 Lettermark / 字即 Logo / 照片转 Logo / 定制字标），Python 脚本只负责切格、精追矢量化、配色预览、手绘化与全格式无损交付。仅当用户明确要求『不用生图/0积分』或当前环境确实无生图工具时，才允许回退本地纯矢量！",
+  "version": "12.0.0",
+  "execution_policy": "AI_IMAGE_FIRST_NO_HANDCODED_SVG: 严禁用 Python/代码手写 <polygon>/<circle>/<path> 拼凑 Logo 图形！默认必须调用宿主 AI 生图模型（如 HY-Image 3.5 / ImageGen）生成真实 .png 原图，再经 slice_grid / clean_and_vectorize / vectorize_logo 转无损矢量。无生图工具时必须诚实告知用户并暂停，绝不交手写丑 SVG。",
   "philosophy": "对小白绝对零门槛，对成品绝对专业级：用户只需给『品牌名 + 做什么（+ 可选感觉/参考图）』，Agent 在后台静默补全 4 行大白话轻品牌卡（含 2 个“不要什么”反向词）→ 调动五模式创意引擎 + 7 步分阶段把关（先确认再画、先结构后字标、0 积分实图 3 选 1 配色、可选一键手绘化）→ 每稿附人话版标志释义 → 交付分层可编辑无损包（可选 1 张 2×3 场景样机图惊艳收尾）。",
   "lightweight_brand_thinking": {
     "source": "精简自胡晓波工作室《我用AIGC半天做完了一整套LOGO项目！》（专为小白降维，绝不甩专业策略问卷！）",
