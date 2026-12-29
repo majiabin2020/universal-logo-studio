@@ -1,0 +1,79 @@
+{
+  "version": "1.0.0",
+  "layouts": {
+    "stacked": {
+      "name_zh": "上下居中（最通用）",
+      "width": 1000,
+      "height": 1000,
+      "safe_margin": 90,
+      "mark_box": { "cx": 500, "cy": 360, "size": 340 },
+      "title_anchor": { "x": 500, "y": 665, "size": 108, "align": "middle" },
+      "divider": { "enabled": true, "y": 718, "half_width": 92 },
+      "en_anchor": { "x": 500, "y": 768, "size": 26, "align": "middle" },
+      "sub_anchor": { "x": 500, "y": 818, "size": 24, "align": "middle" }
+    },
+    "horizontal": {
+      "name_zh": "左图右字（门头 / 官网 / PPT）",
+      "width": 1200,
+      "height": 480,
+      "safe_margin": 64,
+      "mark_box": { "cx": 260, "cy": 240, "size": 250 },
+      "title_anchor": { "x": 445, "y": 236, "size": 102, "align": "start" },
+      "divider": { "enabled": true, "x": 405, "y1": 148, "y2": 332, "vertical": true },
+      "en_anchor": { "x": 449, "y": 296, "size": 24, "align": "start" },
+      "sub_anchor": { "x": 449, "y": 338, "size": 22, "align": "start" }
+    },
+    "wordmark": {
+      "name_zh": "高端纯字标（微饰+大留白）",
+      "width": 1200,
+      "height": 640,
+      "safe_margin": 84,
+      "mark_box": { "cx": 600, "cy": 168, "size": 78 },
+      "title_anchor": { "x": 600, "y": 342, "size": 134, "align": "middle" },
+      "divider": { "enabled": true, "y": 392, "half_width": 150 },
+      "en_anchor": { "x": 600, "y": 448, "size": 26, "align": "middle" },
+      "sub_anchor": { "x": 600, "y": 496, "size": 24, "align": "middle" }
+    },
+    "badge": {
+      "name_zh": "徽章框结构（餐饮 / 包装 / 贴纸）",
+      "width": 1000,
+      "height": 1000,
+      "safe_margin": 70,
+      "frame": "double_circle",
+      "mark_box": { "cx": 500, "cy": 385, "size": 290 },
+      "title_anchor": { "x": 500, "y": 665, "size": 96, "align": "middle" },
+      "divider": { "enabled": true, "y": 714, "half_width": 120 },
+      "en_anchor": { "x": 500, "y": 758, "size": 22, "align": "middle" },
+      "sub_anchor": { "x": 500, "y": 802, "size": 21, "align": "middle" }
+    },
+    "icon_only": {
+      "name_zh": "纯图形标志（App / 头像）",
+      "width": 1000,
+      "height": 1000,
+      "safe_margin": 140,
+      "mark_box": { "cx": 500, "cy": 500, "size": 680 }
+    },
+    "split_sandwich": {
+      "name_zh": "半包围左右排版（如 幻🐺狼 / INF🐰IBU）",
+      "width": 1200,
+      "height": 540,
+      "safe_margin": 60,
+      "mark_box": { "cx": 600, "cy": 236, "size": 280 },
+      "left_anchor": { "x": 416, "y": 272, "size": 116, "align": "end" },
+      "right_anchor": { "x": 784, "y": 272, "size": 116, "align": "start" },
+      "en_anchor": { "x": 600, "y": 438, "size": 26, "align": "middle" },
+      "sub_anchor": { "x": 600, "y": 480, "size": 22, "align": "middle" }
+    },
+    "horizontal_right": {
+      "name_zh": "左字右图（如 Chamelo 奇想龙）",
+      "width": 1200,
+      "height": 480,
+      "safe_margin": 68,
+      "mark_box": { "cx": 930, "cy": 240, "size": 280 },
+      "title_anchor": { "x": 728, "y": 244, "size": 108, "align": "end" },
+      "divider": { "enabled": false },
+      "en_anchor": { "x": 726, "y": 128, "size": 30, "align": "end" },
+      "sub_anchor": { "x": 726, "y": 306, "size": 24, "align": "end" }
+    }
+  }
+}

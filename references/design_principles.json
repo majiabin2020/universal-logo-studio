@@ -1,0 +1,223 @@
+{
+  "version": "10.0.0",
+  "philosophy": "对小白绝对零门槛，对成品绝对专业级：用户只需给『品牌名 + 做什么（+ 可选感觉/参考图）』，Agent 在后台静默补全 4 行大白话轻品牌卡（含 2 个“不要什么”反向词）→ 调动五模式创意引擎 + 7 步分阶段把关（先确认再画、先结构后字标、0 积分实图 3 选 1 配色、可选一键手绘化）→ 每稿附人话版标志释义 → 交付分层可编辑无损包（可选 1 张 2×3 场景样机图惊艳收尾）。",
+  "lightweight_brand_thinking": {
+    "source": "精简自胡晓波工作室《我用AIGC半天做完了一整套LOGO项目！》（专为小白降维，绝不甩专业策略问卷！）",
+    "beginner_rule": "哪怕用户只说 1 句话（例：『山外，卖高山乌龙茶』），严禁反问一堆“愿景/受众画像/差异化矩阵”专业问题！由 Agent 自己默默补全下面 4 行大白话卡片，请用户瞄一眼回复『行』或微调即可：",
+    "four_line_card_template_zh": [
+      "一句话定位：{brand} —— {一句话说清你是做什么、给谁用的}",
+      "想留下的印象：{3 个大白话关键词，如：干净 / 靠谱 / 有点巧思}",
+      "尽量避开的感觉：{2 个大白话反向词，如：不要太花哨 / 不要俗套行业图标}",
+      "常用场景：{如：微信头像 / 门头招牌 / 包装盒 / 名片}"
+    ],
+    "human_rationale_rule": "光秃秃丢图极易被打回！每个方案下方务必附 1 句 30–60 字的大白话『标志释义』（怎么想出来的 + 看起来像什么 + 适合什么感觉），小白可直接复制发朋友圈或给合伙人看。",
+    "optional_mockup_sheet_prompt_en": "Clean 16:9 photorealistic 2x3 presentation collage showcasing the EXACT uploaded logo mark '{brand}' applied naturally across 6 real-world brand touchpoints matching {industry}: top-left mobile app icon & screen, top-right clean storefront or exhibition signage, middle-left office/shop wall sign with soft lighting, middle-right crisp stationery/packaging/business cards, bottom-left staff apparel or tote bag, bottom-right sleek laptop website header. Keep the logo shape, spelling, and brand colors 100% faithful to the uploaded reference — NO distortion, NO garbled letters, NO watermark."
+  },
+  "handdrawn_3chars_toolkit": {
+    "source": "胡晓波工作室《不会手绘也能做手绘风格LOGO？》",
+    "three_characteristics": [
+      "抖：线条不稳定（自然粗细起伏与轻微手抖感）",
+      "歪：几何不标准（圆略偏椭圆、转角略松弛，去工业精确味）",
+      "断：轮廓不闭合（克制的断点呼吸感 + 少量白色高光/版画斑驳，控制数量以免缩小糊成一团）"
+    ],
+    "prompt_direct_handdrawn_zh": "参考所提供的手绘图形设计风格，重新生成一个以「{motif}」为核心元素的「{industry}」品牌 Logo 图形方案（纯白底无文字）。整体风格保持与参考图一致的粗糙、松弛、治愈手绘质感（线条略抖、几何微歪、适度断点与少量斑驳），请一次输出 4 个或 6 个不同构图方案供优胜劣汰。",
+    "prompt_element_to_handdrawn_zh": "将图 2 的主体元素（{motif}），转换成图 1 的手绘 Logo 效果。风格严格保持图 1 不变（线宽、抖动感、简洁度、配色与斑驳密度一致），纯白底无多余背景，注意避免使用他人版权 IP 角色。",
+    "lazy_roughen_script": "python3 scripts/handdrawn_roughen.py --input work/clean_logo.svg --out-svg work/handdrawn.svg --preset gentle|marker|woodcut --preview work/handdrawn_preview.png"
+  },
+  "bbkt_7step_protocol": {
+    "source": "胡晓波工作室《用Codex无脑做Logo！（附skill）》BBKT-logo 实战精华",
+    "steps": [
+      { "step": 1, "name_zh": "品牌信息 + 参考图（双参考更稳）", "rule": "用户只需给品牌名 + 行业 + 可选参考图（图1管图形概括规则，图2管字体结构气质；零图也可启动）。" },
+      { "step": 2, "name_zh": "生图前 4 方向确认表（0 积分！）", "rule": "先输出『暂定创意假设 + 参考图共同语言提炼 + 4 方向表格（方向/主体元素/构成方式/代表含义）+ 我的判断推荐』，等用户点头或调整（如“两个用S、两个用S+B”）后再调用生图！" },
+      { "step": 3, "name_zh": "2×2 图形提案板（几何类先黑白）", "rule": "几何/字母类先用纯黑白出图排除色彩干扰，卡通/IP 直接扁平彩稿；用 compare_concepts.py --grid2x2 拼成橙标 A/B/C/D 提案板；若某格普通，支持单格定标重绘（保留其他 3 格不浪费积分！）。" },
+      { "step": 4, "name_zh": "品牌定制字标阶段（7 维参考拆解）", "rule": "选定图形后，单独为其设计 3 款字标方向（如宽体切角/连续链路/负空间模块），或按参考图 7 维特征（笔画粗细/笔画特征/曲线变化/结构特点/连笔处理/笔画变形/风格调性）重构中英文字标（可顺手将品牌元素藏进笔画负形，如“闪”字人部变闪电）。" },
+      { "step": 5, "name_zh": "图文组合与双标志系统定稿", "rule": "分别出横版/竖版对比，并主动建议是否保留『双标志系统』（紧凑符号做 App 图标/头像，展开符号做官网/门头）。" },
+      { "step": 6, "name_zh": "色彩计划 3 选 1 实图预览（0 积分）", "rule": "拒绝干巴巴列色号！用 scripts/palette_preview.py 直接在定稿 Logo 上秒出 3 套配色对比图（浅底或深底），看图选色并附 HEX/CMYK。" },
+      { "step": 7, "name_zh": "分层可编辑矢量交付 + 诚实微调提醒", "rule": "SVG/AI 显式分图层（Background / Icon / Wordmark_CN / Wordmark_EN / Subtitle），同时交付独立图形 SVG + 独立字标 SVG；主动诚实提醒复杂线条偶有个别锚点不规范，手修 2-3 个锚点即可，把 Token 花在创意上！" }
+    ],
+    "lettermark_2x2_prompt_zh": "深度学习参考图的整体图形设计语言（例如平行线条起伏转折、粗壮单体几何块、斜切负空间或圆角模块），根据图形的设计方向和技法，为我设计 4 个原创的字母 {letter} 品牌 Logo 符号。极简、几何、扁平、克制、高级、现代、国际化、矢量友好。首轮优先纯黑白平面，不得使用渐变、发光、阴影、纹理或立体效果。16:9 横版，2列×2行标准网格，纯白底无文字无编号，4 个方案保持统一视觉尺寸、留白和重心，避免出现具象元素。",
+    "wordmark_7d_prompt_zh": "参考字体图的 7 维特征——①笔画粗细 ②笔画特征（切角/圆头/断连） ③曲线变化 ④结构特点（拉宽/紧凑/重心） ⑤连笔处理 ⑥笔画变形 ⑦风格调性——为品牌「{brand}」重新设计 3 款定制字标（纯白底、纯黑平面、无渐变无立体无多余装饰，务必保证每一个中文笔画与英文字母 100% 准确）。",
+    "single_slot_reroll_prompt_zh": "保留其他三个方案不动，仅对方案 {slot} 进行定标升级重绘：保留原有核心概念与纯白底扁平矢量风格，针对性改进：{critique}（更夸张/更有记忆点/更拟人化/或更简洁有力），细节量依然控制在缩小 32px 清晰可辨。"
+  },
+  "dual_element_fusion_engine": {
+    "core_formula": "品牌名/行业 → 拆解出 2 个具体可画的元素 A 和 B（优先选：① 谐音/拆字，如 奇想龙=变色龙×灯泡、羊小饺=绵羊×饺子、幻狼=狼×巫师；② 轮廓天生相似，如 兔子双耳×剪刀双刃、公鸡弧背×橄榄球、鲸鱼弧背×翻开的书）+ 统一风格基准（线宽/配色/细节密度）。",
+    "six_fusion_techniques": [
+      { "cell": 1, "id": "shared_contour", "name_zh": "共用轮廓（最高级！）", "desc": "同一个弧线/边缘同时是 A 的身体也是 B 的轮廓（如饺子褶=绵羊卷毛）" },
+      { "cell": 2, "id": "negative_space", "name_zh": "负空间嵌入", "desc": "B 作为外框/背景色块，A 从留白负形中破出（如橄榄球负形里的公鸡）" },
+      { "cell": 3, "id": "half_split_mirror", "name_zh": "左右半脸/对半拼合", "desc": "中轴对称，左半是 A、右半是 B，胡须/毛发/耳朵/轮廓自然呼应（如半巫师半狼）" },
+      { "cell": 4, "id": "continuous_morph", "name_zh": "一笔共形贯穿", "desc": "A 的头部/耳朵顺势绕成 B 的手柄/尾巴/无限符号（如兔耳→剪刀刃→∞把手）" },
+      { "cell": 5, "id": "part_swap_crown", "name_zh": "局部替换/穿戴", "desc": "把 B 当成 A 的帽子/壳/翅膀/器官自然长在一起（如圣诞树扣八爪鱼头）" },
+      { "cell": 6, "id": "hug_nest_interlock", "name_zh": "抱持互动嵌套", "desc": "A 抱/攀/蜷缩在 B 上且共享同一条大外轮廓（如变色龙抱灯泡）" }
+    ],
+    "three_image_upload_prompt_zh": "请根据我上传的三张图片，生成一张包含六个原创Logo方案的图。前两张是素材图，从每张图中提取1–2个最有辨识度的特征，例如外轮廓、姿态或局部结构。第三张是风格参考，用它统一六个方案的造型语言、线条、配色和细节密度。若参考图包含多个案例，选择最适合这组素材的一个作为共同基准。每个方案都要把两种元素融成一枚完整的标志，可从共用轮廓、局部替换、负空间、左右对称半拼、一笔共形和抱持互动等方式中选择，优先让同一个形状同时表达两个元素。六个方案各自采用不同的融合方式，并在整体剪影和结构关系上形成明显差异。每枚标志都要让人第一眼看出完整的图形，细看能辨认两张素材的特征，缩小后轮廓依然清晰。最终输出为一张16:9横版图，纯白底无文字无网格线编号，采用2×3等分网格，每格居中展示一个方案，统一视觉大小与留白。",
+    "post_selection_cleanup_rule": "挑出 1 格后务必删繁就简：去掉多余光芒线/碎纹/阴影高光/贴纸杂点/多余双线（能共用一条线绝不画两条！），收敛到 1–2 个扁平纯色，再配定制字体与一句神仙 Slogan（如“把鲜美包进去”、“Leap Without Limits”）。"
+  },
+  "photo_to_logo_engine": {
+    "source": "胡晓波工作室《用AI，把照片秒变LOGO！》",
+    "core_philosophy": "把“审美与形式规则”和“主体识别特征”解耦——图 1 提供你是谁（只保留 2-3 个关键特征与姿态），图 2 只提供怎么画（线面关系/粗细端点/色块比例/细节密度），严禁把图 2 的原有主体或文字抄过来！",
+    "bad_photo_red_lines": [
+      "① 遮挡严重、关键特征不清晰（如背影/模糊/被东西挡住一半）",
+      "② 主体太多、画面过于复杂（如一群动物挤一起、杂乱街景）",
+      "③ 主要靠纹理/花纹识别（如青花瓷盘、复杂织锦图案，缩成 Logo 必糊）",
+      "④ 他人原创 IP 或受版权保护角色/实物（如迪士尼米奇、知名商标，有侵权风险）"
+    ],
+    "two_image_style_transfer_prompt_zh": "图1是主体照片，图2是Logo风格与形式参考。请从图1提炼主体，按照图2的视觉规则，直接生成一个新的Logo图形，纯白底、无文字。保留照片主体最关键的两三个识别特征与姿态，删除背景和非必要细节。根据参考的概括程度，重新组织轮廓、比例和部件连接，使整体紧凑、重心稳定、留白均衡。具体借鉴图2的线面关系、粗细与端点、曲线特点、色块比例、细节数量、构图和配色。细节量以参考为准，只保留对识别或表情有用的形状。若参考以厚重实心块面为主，就用大块面与少量负形表达主体；若参考以线条为主，就控制线宽、间距与断连。只借鉴参考的造型规则，不沿用其原有主体、具体轮廓、字母或品牌文字。允许适度夸张识别特征和压缩空间；不强行加入参考没有的高光、纹理或装饰。",
+    "multi_image_recipe_guide": "像炒菜写食谱一样拆解 4 个独立控制槽位：① 主角长什么样（照片/主体图） ② 做什么动作（姿态参考） ③ 穿什么服饰/拿什么道具（服装/器物图） ④ 用什么画法（Logo 风格参考）。逐项明确归属后一次交给 AI 融合，可控性极高！",
+    "anthropomorphic_tip": "面对植物/器物/食物等没有表情的物体（如仙人掌、茶壶、面包），主动增加“拟人化表达（闭眼微笑/慵懒/挑眉等放松表情）”——避开过于标准的“AI 式瞪眼假笑”！",
+    "designer_cleanup_checklist": [
+      "删去无功能的背景色块/圆形底托/多余碎星",
+      "合并靠得过近的双线（能共用一条线，绝不画两条！）",
+      "几何校准：该平行平行、该对称对称、该对齐的柱脚/拱门拉齐",
+      "去 AI 味表情精修：若默认眼神/微笑过于油腻或模板化，改为松弛闭眼笑、圆头短线或调皮歪嘴",
+      "配色提纯：去掉多余渐变/高光，收敛至 1–2 个鲜明主体色 + 少量点睛色"
+    ]
+  },
+  "kill_first_3_cliches_protocol": [
+    "步骤 A：写下听到「品牌名 + 行业」后 1 秒内冒出的前 3 个联想（例：烘焙=月亮可颂/麦穗/厨师帽；建筑=折纸门/屋顶/大楼；诊所=红十字/牙齿/眼睛太阳）。",
+    "步骤 B：把这 3 个第一联想明文加入 BAN LIST，绝对禁止直接使用！",
+    "步骤 C：强制往第 2–3 层意想不到的维度跃迁——【物理事件】【只画影子/痕迹/缺口】【五感通感（声音/气味/温度/时间）】【认知翻转悖论】【超现实极简嫁接】【字标剧场/打破画框】。"
+  ],
+  "anti_safe_skeleton_ban": "STRICTLY NO centered icon stacked directly above plain Chinese text, NO horizontal divider line with a tiny diamond dot (— ◆ —), NO generic symmetrical four-row template, NO plain computer-font look.",
+  "black_pencil_leap_operators": [
+    {
+      "id": "physics_intervention",
+      "name_zh": "物理现象侵入字标",
+      "name_en": "Physics Intervention on Type",
+      "skeleton": "pure_type_theater",
+      "aha_formula": "零独立图标！让品牌名本身真实经历一次物理事件——被棱镜折射错位、被重力拉沉垂坠、像水面倒影产生波纹、被热浪融化微倾、被刀锋干净斜切、被微风吹散成几粒墨点、像纸页被轻轻折起一角露出背面色彩。",
+      "film_shot_directive": "ZERO separate floating icon. Pure typographic theater where the monumental bespoke wordmark \"{brand}\" itself physically undergoes {leap_action} — making the viewer literally feel physics happening on the letters",
+      "master_spark": "如同原研哉与田中一光的海报级字体实验：一个物理动作完成全部叙事，多余一笔都是犯罪。"
+    },
+    {
+      "id": "invisible_object_shadow",
+      "name_zh": "只画影子/痕迹/缺口",
+      "name_en": "Absence, Shadow & Imprint",
+      "skeleton": "asymmetric_void_canvas",
+      "aha_formula": "彻底不画物体本身！只画光穿过门缝砸在地上的拉长梯形光斑；只画被烤热的面包压在亚麻布上的焦香切痕/水汽余温；只画猫走过后留下的一串渐隐小梅花印和被蹭弯的阴影；只画杯底在纸上晕开的一圈日食咖渍——把 80% 的画面留给观者大脑自己补完！",
+      "film_shot_directive": "Do NOT draw the literal object itself. Depict ONLY the poetic trace, cast shadow, light slit, bite mark, ripple, or imprint left behind: {leap_action}. Pair asymmetrically with whisper-clean custom lettering \"{brand}\"",
+      "master_spark": "留白的真正威力不是“空”，而是让观者的大脑忍不住参与创作——补完瞬间的颅内高潮就是“哇塞”。"
+    },
+    {
+      "id": "perceptual_paradox",
+      "name_zh": "双稳态认知翻转错觉",
+      "name_en": "Bistable Figure-Ground Paradox",
+      "skeleton": "edge_bleed_or_tight_crop",
+      "aha_formula": "打造鲁宾杯 / 福田繁雄 / 内克尔立方体级“双稳态脑洞”：第 0.2 秒看是 A，盯第 1.0 秒大脑突然“啪”地翻转成 B！正负形互为彼此，远看是一间极简空间，近看是一道抬头仰望的天井；黑处是昼，白处是夜，中间一个微小切点让两重世界共生。",
+      "film_shot_directive": "An unforgettable Shigeo Fukuda & Escher-level bistable optical illusion where solid dark planes and negative white voids abruptly flip in the viewer's mind between two meanings: {leap_action}. Bold monumental simplicity with zero extra ornament",
+      "master_spark": "真正让人截图发朋友圈炫耀“你看出来了吗？”的顶级传播力符号。"
+    },
+    {
+      "id": "sensory_synesthesia",
+      "name_zh": "五感通感可视化",
+      "name_en": "Sensory Synesthesia",
+      "skeleton": "diagonal_or_kinetic_flow",
+      "aha_formula": "把看不见的声音、气味、温度、时间、焦点清晰度直接画成克制的几何瞬间！例：光学诊所 = 左侧重影失焦散开的圆点向右骤然收束成一颗锋利璀璨的焦点；深夜烘焙 = 温暖的光晕从门缝般狭窄的缝隙里溢出并散成两缕极简热汽；咖啡/香水 = 一条从浓黑渐细到无声消散的回声弧线。",
+      "film_shot_directive": "Visualize an invisible sense (sound, scent, warmth, focus, time, gravity) as a single breathtaking minimalist graphic moment: {leap_action}. Harmoniously locked with custom-crafted \"{brand}\" lettering in an unconventional balanced composition",
+      "master_spark": "当别人还在画“眼耳口鼻/产品物品”时，你已经画出了“那一刻的空气与体感”。"
+    },
+    {
+      "id": "surreal_minimal_mashup",
+      "name_zh": "冷静超现实诗意嫁接",
+      "name_en": "Deadpan Surreal Minimal Mashup",
+      "skeleton": "poster_asymmetric_lockup",
+      "aha_formula": "Noma Bar 级冷静脑洞！不画热闹插画，用极度克制的 2 色平面几何把两个尺度/时空完全不同的事物做“理所当然”的超现实对接——例如：一只茶杯里倒映出整个悬崖星空、一根火柴顶端的微光变成深夜窗口、一页掀开的书角正透出黎明海平线、一条拉链拉开露出一排微笑牙齿般洁白的钢琴键/光带！",
+      "film_shot_directive": "A witty deadpan Noma Bar-style surreal minimalist mashup executed with extreme geometric restraint (2 flat colors only): {leap_action}. Poetic scale contrast that sparks an instant delighted gasp, integrated cleanly with bespoke \"{brand}\" wordmark",
+      "master_spark": "越冷静、越克制、越平涂，脑洞的反差感就越爆炸！"
+    },
+    {
+      "id": "radical_framing_crop",
+      "name_zh": "破框裁切与极端尺度张力",
+      "name_en": "Radical Crop & Monumental Scale",
+      "skeleton": "monumental_corner_anchor",
+      "aha_formula": "砸碎居中对称强迫症！把一个极其强有力的局部符号或巨型笔画大胆推到画布偏心/裁切边缘（像在透过一扇圆窗、门缝或取景器窥视），再在黄金分割对角点锚定微小却锋利的自定义字标与 1 枚高纯度点睛色，产生美术馆展览海报级的惊艳张力！",
+      "film_shot_directive": "Bold museum-poster composition breaking centered symmetry completely: {leap_action}, cropped daringly with monumental scale contrast (10:1 dominant form vs razor-sharp whisper-small accent), leaving huge breathtaking pure white silence",
+      "master_spark": "高手和新手最大的视觉差距之一，就是敢不敢把画面留出 70% 的沉默与一次果断的偏心裁切。"
+    },
+    {
+      "id": "character_type_interlock",
+      "name_zh": "角色与字标物理互动",
+      "name_en": "Character-Type Physical Interlock",
+      "skeleton": "interlocked_emblem_word",
+      "aha_formula": "拒绝图标和文字分家排排坐！让角色真实趴、抱、啃、探头或骑在定制粗字标上，形成同一条贴纸外轮廓里的物理叠压与生命感。",
+      "film_shot_directive": "Dynamic die-cut flat vector lockup where character and bespoke lettering physically interact in ONE inseparable silhouette: {leap_action}",
+      "master_spark": "零售与萌系潮玩最强的记忆锤——角色不是装饰，而是直接“住”在品牌名里。"
+    }
+  ],
+  "universal_rhetoric_operators": [
+    {
+      "id": "negative_space_cut",
+      "name_zh": "负空间双关",
+      "aha_formula": "一处留白缺口同时读出第二层含义",
+      "prompt_directive": "one ingenious negative-space double-meaning cut carved cleanly inside the silhouette forming {secondary_cue}"
+    },
+    {
+      "id": "stroke_morph",
+      "name_zh": "笔画意象共构",
+      "aha_formula": "不挂图标，品牌名笔画本身变成核心意象",
+      "prompt_directive": "zero separate floating icon — one structural stroke of custom wordmark \"{brand}\" organically morphs into {motif}"
+    },
+    {
+      "id": "character_type_interlock",
+      "name_zh": "角色与字标物理互动",
+      "aha_formula": "角色趴/抱/探/骑在定制粗字标上沿产生真实叠压",
+      "prompt_directive": "dynamic die-cut lockup where {motif} physically hugs or overlaps chunky custom lettering \"{brand}\""
+    },
+    {
+      "id": "calligraphic_tension",
+      "name_zh": "笔触张力与破局留白",
+      "aha_formula": "苍劲笔势 + 65% 留白 + 一枚微小专色破局",
+      "prompt_directive": "expressive brush-weighted wordmark \"{brand}\" with crisp dry-brush rhythm and one tiny spot-color pivot dot"
+    }
+  ],
+  "compositional_skeletons": [
+    "pure_type_theater: NO separate icon at all; oversized custom lettering dominates the canvas with one bold physical/optical transformation and generous asymmetric whitespace",
+    "diagonal_asymmetric: strong off-center diagonal tension (30-degree flow or top-left vs bottom-right counterweight) — zero centered symmetry",
+    "peek_aperture_window: dramatic framed circular or slit viewport cropping a surreal minimalist moment tightly, with sleek custom wordmark intersecting or anchoring the rim",
+    "monumental_edge_bleed: one dramatic macro shape anchors the left or bottom edge while delicate micro typography floats calmly in the open pure white quadrant",
+    "interlocked_emblem_word: icon and bespoke lettering physically merge/weave/bite into ONE single inseparable silhouette (never separated by a horizontal line)"
+  ],
+  "wordmark_craft_moves": [
+    "one horizontal stroke sliced and shifted slightly along an optical refraction line",
+    "a tiny section of a glyph deliberately folded like paper corner revealing one warm accent underside",
+    "dramatic 8:1 thick-to-hairline contrast inside the same character",
+    "two neighboring glyphs sharing one continuous structural vertical or horizontal stem",
+    "one circular counter glowing/opened like a serene aperture, lens, or doorway",
+    "soft organic bite-mark or shadow silhouette curving naturally out of a letter edge",
+    "expressive calligraphic dry-brush tail extending dynamically across whitespace",
+    "chunky hand-drawn tilted rounded lettering physically hugged by the character with crisp white die-cut keyline"
+  ],
+  "master_reference_grammar": {
+    "d_and_ad_wit": "D&AD Black Pencil wit: razor-smart single conceptual twist, zero wasted ink, breathtaking silence, instantly unforgettable",
+    "japanese_poster_poise": "Kenya Hara & Ikko Tanaka calm gallery tension: radical subtraction, tactile silence, asymmetric poise, one tiny decisive vermilion/gold pivot",
+    "fukuda_paradox": "Shigeo Fukuda optical magic: calm flat 2-color geometry hiding an astonishing brain-flipping second meaning",
+    "noma_bar_surreal": "Noma Bar deadpan minimal economy: two impossible scales/objects seamlessly fused in 2-3 flat tones with delicious surprise",
+    "retail_joy_craft": "irresistible shelf-stopping warmth: bold unified dark keyline, cohesive flat pop colors, tactile die-cut sticker character interlock"
+  },
+  "cliche_ban_list": [
+    "centered icon stacked above plain text with horizontal divider line (— ◆ —)",
+    "glowing blue globe / swoosh orbit / circuit brain / lightbulb / gear / puzzle / handshake",
+    "cheap 3D golden crown / metallic bevel / lens flare / rainbow gradient ball",
+    "medical red cross / cartoon tooth / generic eye with stick-figure sun rays",
+    "architecture triangle house roof / box skyscraper skyline",
+    "literal moon-cut-into-croissant cliché / plain coffee bean beside typed font",
+    "meaningless floating sparkles, confetti, speech bubbles, double-circle filler frames"
+  ],
+  "critique_rubric": {
+    "pass_threshold": 82,
+    "wow_threshold": 90,
+    "one_vote_veto_rules": [
+      "如果长成「居中图标 + 普通字体 + 横线◆ + 散排英文」安全四段式模板，创意分上限锁死 10/25，强制打回重画！",
+      "如果核心隐喻属于大脑 1 秒第一联想（搜图第一页能找到大量相似款），直接扣 8 分并强制触发 Kill-3-Clichés 重构！",
+      "任何 1 个中文笔画或英文字母错误，直接 0 分重绘！"
+    ],
+    "dimensions": [
+      { "key": "jaw_drop_surprise", "label": "哇塞想象力与意外感（反第一联想）", "max": 25, "check": "看到它有没有愣一秒想说“卧槽这也能这么想？”，而不是“嗯确实很切题”？" },
+      { "key": "compositional_boldness", "label": "构图破局感（砸碎安全四段式）", "max": 15, "check": "有没有大胆的留白、非对称、物理穿插或字标剧场，而不是居中排排坐？" },
+      { "key": "wordmark_craft", "label": "定制字标工艺", "max": 15, "check": "文字本身是否被赋予了创意动作或手绘灵魂？" },
+      { "key": "text_accuracy", "label": "中英文准确率（硬闸门）", "max": 15, "check": "每一个笔画和字母是否 100% 准确无误？" },
+      { "key": "scalability_mono", "label": "32px 缩小与黑白单色存活", "max": 10, "check": "去色缩小后灵魂创意还在不在？" },
+      { "key": "color_restraint", "label": "色彩克制与高级感", "max": 10, "check": "60-30-10、色温统一、平涂锐利无假 3D 廉价渐变？" },
+      { "key": "visual_economy", "label": "极致减法纯净度", "max": 10, "check": "删无可删、无碎星废框色号泄漏？" }
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "brand": "山外",
+    "en": "SHAN WAI",
+    "subtitle": "高山乌龙茶",
+    "industry": "乌龙茶",
+    "style": "neo_chinese_minimal",
+    "palette": "ink_vermilion",
+    "layout": "stacked",
+    "font": "editorial_cn",
+    "mark": "zen_mountain_seal",
+    "seal": "茶"
+  },
+  {
+    "brand": "矩川科技",
+    "en": "MATRIX RIVER TECH",
+    "subtitle": "智能协同与云计算",
+    "industry": "科技SaaS",
+    "style": "modern_saas",
+    "palette": "cobalt_pulse",
+    "layout": "horizontal",
+    "font": "modern_sans",
+    "mark": "modular_grid"
+  },
+  {
+    "brand": "栖域酒店",
+    "en": "NEST DOMAIN HOTEL",
+    "subtitle": "精品设计旅宿",
+    "industry": "精品酒店",
+    "style": "minimal_negative_space",
+    "palette": "emerald_brass",
+    "layout": "stacked",
+    "font": "luxury_serif",
+    "mark": "arch_portal"
+  },
+  {
+    "brand": "小蓝蛙咖啡",
+    "en": "BLUE FROG COFFEE",
+    "subtitle": "日常风味烘焙",
+    "industry": "咖啡",
+    "style": "minimal_character",
+    "palette": "mist_blue",
+    "layout": "stacked",
+    "font": "playful_round",
+    "mark": "cup_smile"
+  },
+  {
+    "brand": "云端律所",
+    "en": "CLOUDSTONE LEGAL",
+    "subtitle": "商事与知识产权顾问",
+    "industry": "律所",
+    "style": "monogram_crest",
+    "palette": "obsidian_gold",
+    "layout": "stacked",
+    "font": "luxury_serif",
+    "mark": "monogram_hex"
+  }
+]

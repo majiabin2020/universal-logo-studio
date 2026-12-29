@@ -1,0 +1,53 @@
+{
+  "version": "1.0.0",
+  "profiles": {
+    "weak_hy_image_35": {
+      "display_name": "HY-Image 3.5 / 混元生图（WorkBuddy 默认）",
+      "max_prompt_chars": 600,
+      "allow_text_in_image": false,
+      "allow_hex_codes": false,
+      "force_white_bg": true,
+      "force_icon_only": true,
+      "recommended_size": "1920x1920",
+      "max_colors": 3,
+      "candidates_per_style": 2,
+      "auto_fallback_to_vector": true,
+      "rules": [
+        "严禁让 HY-Image 3.5 绘制任何中文品牌名、英文副标、印章文字、年份或色号",
+        "WorkBuddy 内置生图最小像素限制约 3686400（推荐 1920x1920），优先画纯白底、居中、粗深色轮廓、2-3 个浓郁协调平涂色的趣味图标",
+        "避免生成“光秃秃的呆板动物头”——尽可能带一个轻互动道具或容器（如探出零食碗/杯子/口袋、抱食物、戴小配饰）提升品牌记忆点",
+        "生成后必须经过 clean_and_vectorize.py（保留真实浓色 + cutout 透明底 + 智能线稿单色版 + 自动提取配套色板）再由 export_bundle.py 以图字同色系合成"
+      ]
+    },
+    "standard": {
+      "display_name": "通用中端生图模型",
+      "max_prompt_chars": 500,
+      "allow_text_in_image": false,
+      "allow_hex_codes": false,
+      "force_white_bg": true,
+      "force_icon_only": true,
+      "recommended_size": "1024x1024",
+      "max_colors": 4,
+      "candidates_per_style": 2,
+      "auto_fallback_to_vector": true,
+      "rules": [
+        "依然优先图字分离，保证无错字和矢量无损质量"
+      ]
+    },
+    "strong": {
+      "display_name": "强推理生图模型（如探索草图）",
+      "max_prompt_chars": 1200,
+      "allow_text_in_image": true,
+      "allow_hex_codes": false,
+      "force_white_bg": true,
+      "force_icon_only": false,
+      "recommended_size": "1024x1024",
+      "max_colors": 4,
+      "candidates_per_style": 3,
+      "auto_fallback_to_vector": false,
+      "rules": [
+        "即使使用强模型，最终用于 AI/CDR/PDF 印刷的交付包也必须重新叠加真实字体并转曲"
+      ]
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "version": "1.0.0",
+  "industries": {
+    "tech_saas": {
+      "name_zh": "科技 / AI / SaaS 软件",
+      "en_subtitle": "TECHNOLOGY & SOFTWARE",
+      "default_motif": "abstract geometric prism node",
+      "proposals": [
+        { "slot": "A", "label": "现代科技", "style": "modern_saas", "palette": "cobalt_pulse", "layout": "horizontal", "mark": "prism_orbit" },
+        { "slot": "B", "label": "极简高端", "style": "minimal_negative_space", "palette": "midnight_champagne", "layout": "stacked", "mark": "modular_grid" },
+        { "slot": "C", "label": "创意识别", "style": "geometric_wordmark", "palette": "electric_violet", "layout": "stacked", "mark": "nexus_hex" }
+      ]
+    },
+    "cafe_bakery": {
+      "name_zh": "咖啡 / 烘焙 / 甜品",
+      "en_subtitle": "COFFEE & BAKERY",
+      "default_motif": "coffee cup and warm rising steam",
+      "proposals": [
+        { "slot": "A", "label": "极简高级", "style": "neo_chinese_minimal", "palette": "espresso_cream", "layout": "stacked", "mark": "zen_mountain_seal" },
+        { "slot": "B", "label": "治愈亲和", "style": "minimal_character", "palette": "mist_blue", "layout": "stacked", "mark": "cup_smile" },
+        { "slot": "C", "label": "复古精品", "style": "luxury_serif", "palette": "warm_taupe", "layout": "wordmark", "mark": "diamond_star" }
+      ]
+    },
+    "wine_tea": {
+      "name_zh": "茶饮 / 香氛 / 酒业",
+      "en_subtitle": "TEA & FRAGRANCE",
+      "default_motif": "minimal mountain peaks and drifting cloud",
+      "proposals": [
+        { "slot": "A", "label": "东方雅致", "style": "neo_chinese_minimal", "palette": "ink_vermilion", "layout": "stacked", "mark": "zen_mountain_seal" },
+        { "slot": "B", "label": "奢华典雅", "style": "luxury_serif", "palette": "emerald_brass", "layout": "wordmark", "mark": "botanical_crest" },
+        { "slot": "C", "label": "意象诗意", "style": "symbol_type", "palette": "matcha_linen", "layout": "stacked", "mark": "horizon_wave" }
+      ]
+    },
+    "food_beverage": {
+      "name_zh": "餐饮 / 小吃 / 烧烤 / 日料",
+      "en_subtitle": "ARTISAN DINING",
+      "default_motif": "steaming bowl and chopsticks",
+      "proposals": [
+        { "slot": "A", "label": "国潮招牌", "style": "retro_food_badge", "palette": "retro_diner", "layout": "badge", "mark": "heritage_arch" },
+        { "slot": "B", "label": "书写店招", "style": "japanese_lettering", "palette": "ink_vermilion", "layout": "stacked", "mark": "brush_enso" },
+        { "slot": "C", "label": "美食 IP", "style": "food_mascot_badge", "palette": "vermilion_ink", "layout": "stacked", "mark": "bowl_steam" }
+      ]
+    },
+    "fine_dining": {
+      "name_zh": "高端餐饮 / 西餐 / 酒吧",
+      "en_subtitle": "FINE DINING",
+      "default_motif": "minimal crescent and goblet silhouette",
+      "proposals": [
+        { "slot": "A", "label": "奢华衬线", "style": "luxury_serif", "palette": "burgundy_ivory", "layout": "wordmark", "mark": "diamond_star" },
+        { "slot": "B", "label": "徽标传承", "style": "monogram_crest", "palette": "obsidian_gold", "layout": "stacked", "mark": "monogram_hex" },
+        { "slot": "C", "label": "东方极简", "style": "neo_chinese_minimal", "palette": "emerald_brass", "layout": "stacked", "mark": "zen_mountain_seal" }
+      ]
+    },
+    "beauty_fashion": {
+      "name_zh": "美妆 / 护肤 / 服装 / 珠宝",
+      "en_subtitle": "ATELIER & BEAUTY",
+      "default_motif": "minimal blooming lotus petal",
+      "proposals": [
+        { "slot": "A", "label": "高定奢华", "style": "luxury_serif", "palette": "warm_taupe", "layout": "wordmark", "mark": "diamond_star" },
+        { "slot": "B", "label": "字母徽标", "style": "monogram_crest", "palette": "obsidian_gold", "layout": "stacked", "mark": "monogram_hex" },
+        { "slot": "C", "label": "自然极简", "style": "minimal_negative_space", "palette": "matcha_linen", "layout": "stacked", "mark": "botanical_leaf" }
+      ]
+    },
+    "architecture": {
+      "name_zh": "建筑 / 室内设计 / 家居",
+      "en_subtitle": "ARCHITECTURE & LIVING",
+      "default_motif": "minimal architectural arch doorway",
+      "proposals": [
+        { "slot": "A", "label": "空间秩序", "style": "geometric_wordmark", "palette": "warm_taupe", "layout": "stacked", "mark": "arch_portal" },
+        { "slot": "B", "label": "极简高端", "style": "minimal_negative_space", "palette": "obsidian_gold", "layout": "horizontal", "mark": "modular_grid" },
+        { "slot": "C", "label": "奢华典雅", "style": "luxury_serif", "palette": "emerald_brass", "layout": "wordmark", "mark": "diamond_star" }
+      ]
+    },
+    "hotel_homestay": {
+      "name_zh": "酒店 / 精品民宿 / 文旅",
+      "en_subtitle": "BOUTIQUE HOSPITALITY",
+      "default_motif": "minimal gable roof over calm mountains",
+      "proposals": [
+        { "slot": "A", "label": "精品空间", "style": "minimal_negative_space", "palette": "emerald_brass", "layout": "stacked", "mark": "arch_portal" },
+        { "slot": "B", "label": "东方禅意", "style": "neo_chinese_minimal", "palette": "warm_taupe", "layout": "stacked", "mark": "zen_mountain_seal" },
+        { "slot": "C", "label": "奢华字标", "style": "luxury_serif", "palette": "obsidian_gold", "layout": "wordmark", "mark": "horizon_wave" }
+      ]
+    },
+    "finance_legal": {
+      "name_zh": "金融 / 律所 / 咨询 / 财税",
+      "en_subtitle": "ADVISORY & PARTNERS",
+      "default_motif": "balanced geometric pillar",
+      "proposals": [
+        { "slot": "A", "label": "权威徽标", "style": "monogram_crest", "palette": "midnight_champagne", "layout": "stacked", "mark": "monogram_hex" },
+        { "slot": "B", "label": "精密结构", "style": "geometric_wordmark", "palette": "slate_indigo", "layout": "horizontal", "mark": "pillar_balance" },
+        { "slot": "C", "label": "极简稳重", "style": "minimal_negative_space", "palette": "obsidian_gold", "layout": "wordmark", "mark": "diamond_star" }
+      ]
+    },
+    "medical": {
+      "name_zh": "医疗 / 口腔 / 康养 / 心理",
+      "en_subtitle": "HEALTH & WELLNESS",
+      "default_motif": "soft geometric leaf and cross harmony",
+      "proposals": [
+        { "slot": "A", "label": "安心科技", "style": "minimal_negative_space", "palette": "deep_teal_mint", "layout": "horizontal", "mark": "botanical_leaf" },
+        { "slot": "B", "label": "温润人文", "style": "neo_chinese_minimal", "palette": "matcha_linen", "layout": "stacked", "mark": "horizon_wave" },
+        { "slot": "C", "label": "现代规范", "style": "geometric_wordmark", "palette": "slate_indigo", "layout": "horizontal", "mark": "nexus_hex" }
+      ]
+    },
+    "education": {
+      "name_zh": "教育 / 培训 / 书店 / 知识",
+      "en_subtitle": "EDUCATION & STUDIO",
+      "default_motif": "open book forming upward wings",
+      "proposals": [
+        { "slot": "A", "label": "知性现代", "style": "geometric_wordmark", "palette": "slate_indigo", "layout": "horizontal", "mark": "pillar_balance" },
+        { "slot": "B", "label": "学院徽标", "style": "monogram_crest", "palette": "midnight_champagne", "layout": "stacked", "mark": "monogram_hex" },
+        { "slot": "C", "label": "亲和治愈", "style": "healing_handdrawn", "palette": "mist_blue", "layout": "stacked", "mark": "botanical_leaf" }
+      ]
+    },
+    "pet_kids": {
+      "name_zh": "宠物 / 母婴 / 儿童 / 玩具",
+      "en_subtitle": "PET & KIDS",
+      "default_motif": "cute round kitten face inside cup",
+      "proposals": [
+        { "slot": "A", "label": "极简萌系", "style": "minimal_character", "palette": "mist_blue", "layout": "stacked", "mark": "cup_smile" },
+        { "slot": "B", "label": "潮玩怪趣", "style": "toy_character", "palette": "pop_citrus", "layout": "stacked", "mark": "spark_smile" },
+        { "slot": "C", "label": "趣味图形", "style": "playful_symbol", "palette": "terracotta_oat", "layout": "stacked", "mark": "cup_smile" }
+      ]
+    },
+    "fitness_sports": {
+      "name_zh": "健身 / 体育 / 户外 / 电竞",
+      "en_subtitle": "ATHLETIC & TRAINING",
+      "default_motif": "sharp geometric mountain peak shield",
+      "proposals": [
+        { "slot": "A", "label": "力量盾徽", "style": "bold_shield", "palette": "carbon_vermilion", "layout": "stacked", "mark": "apex_shield" },
+        { "slot": "B", "label": "主理人IP", "style": "portrait_brand", "palette": "carbon_vermilion", "layout": "stacked", "mark": "monogram_hex" },
+        { "slot": "C", "label": "极简速度", "style": "minimal_negative_space", "palette": "cobalt_pulse", "layout": "horizontal", "mark": "prism_orbit" }
+      ]
+    },
+    "personal_brand": {
+      "name_zh": "个人品牌 / 主理人 / 工作室 / 摄影",
+      "en_subtitle": "CREATIVE STUDIO",
+      "default_motif": "minimal geometric aperture and initials",
+      "proposals": [
+        { "slot": "A", "label": "字母徽标", "style": "monogram_crest", "palette": "obsidian_gold", "layout": "stacked", "mark": "monogram_hex" },
+        { "slot": "B", "label": "主理肖像", "style": "portrait_brand", "palette": "carbon_vermilion", "layout": "stacked", "mark": "arch_portal" },
+        { "slot": "C", "label": "极简字标", "style": "luxury_serif", "palette": "warm_taupe", "layout": "wordmark", "mark": "diamond_star" }
+      ]
+    },
+    "retail_craft": {
+      "name_zh": "文创 / 杂货 / 手作 / 选物店",
+      "en_subtitle": "CRAFT & SELECT",
+      "default_motif": "simple handmade ceramic vessel",
+      "proposals": [
+        { "slot": "A", "label": "治愈手绘", "style": "healing_handdrawn", "palette": "terracotta_oat", "layout": "stacked", "mark": "botanical_leaf" },
+        { "slot": "B", "label": "趣味图形", "style": "playful_symbol", "palette": "matcha_linen", "layout": "stacked", "mark": "cup_smile" },
+        { "slot": "C", "label": "极简东方", "style": "neo_chinese_minimal", "palette": "warm_taupe", "layout": "stacked", "mark": "zen_mountain_seal" }
+      ]
+    },
+    "general": {
+      "name_zh": "通用商业品牌",
+      "en_subtitle": "BRAND IDENTITY",
+      "default_motif": "balanced geometric emblem",
+      "proposals": [
+        { "slot": "A", "label": "现代稳重", "style": "geometric_wordmark", "palette": "slate_indigo", "layout": "horizontal", "mark": "modular_grid" },
+        { "slot": "B", "label": "极简高级", "style": "luxury_serif", "palette": "obsidian_gold", "layout": "stacked", "mark": "diamond_star" },
+        { "slot": "C", "label": "创意识别", "style": "minimal_negative_space", "palette": "cobalt_pulse", "layout": "stacked", "mark": "arch_portal" }
+      ]
+    }
+  }
+}
