@@ -432,7 +432,12 @@ def compile_proposals(
                 "aha_formula": op["aha_formula"],
                 "wordmark_craft_move": leap["craft"],
                 "style_id": st["id"],
-                "recommended_primary_route": "integrated_ai_then_vectorize" if len(brand.strip()) <= 5 else st["route"],
+                "recommended_primary_route": (
+                    "integrated_ai_then_vectorize"
+                    if len(brand.strip()) <= 5
+                    else "ai_icon_then_compose"
+                ),
+                "fallback_route": "vector_only",
                 "recommended_ai_size": profile["recommended_size"],
                 "fallback_vector_mark": p.get("mark") or st["default_vector_mark"],
                 "monogram_letters": monogram,
@@ -499,7 +504,8 @@ def compile_proposals(
     }
 
     return {
-        "version": "10.0.0",
+        "version": "11.0.0",
+        "execution_policy": "AI_IMAGE_FIRST: 默认必须调用宿主 AI 生图工具（如 HY-Image 3.5）生成视觉主稿，严禁在用户未要求『0积分/纯几何矢量』时偷懒用 Python 手写 SVG 圆形方框交差！Python 仅负责切格、去底精追矢量化、配色预览、手绘化与印刷无损打包。",
         "brand": brand,
         "en_name": eff_en,
         "subtitle": eff_sub,

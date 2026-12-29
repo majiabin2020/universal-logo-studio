@@ -27,7 +27,7 @@ def print_welcome_guide() -> None:
     specimen = ROOT / "references" / "font_specimen_sheet.png"
     print(
         "\n========================================\n"
-        "  Universal Logo Studio V10（小白零门槛 · 轻品牌全能版）已就绪！\n"
+        "  Universal Logo Studio V11（AI生图造灵魂 · 无损矢量交付）已就绪！\n"
         "========================================\n"
         "【内置 27 款免费可商用字体（SIL OFL 1.1 · 19 组搭配）】\n"
         "  · 科技/现代/极客：思源黑体(Regular/Bold/Black)、得意黑 + Inter/Montserrat/SpaceGrotesk/Syne/JetBrainsMono\n"
